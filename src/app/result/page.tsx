@@ -34,7 +34,7 @@ export default function ResultPage() {
   }, [result]);
 
   const summary = result
-    ? `I typed ${result.wpm} WPM with ${result.accuracy}% accuracy on Keystroke.`
+    ? `I typed ${result.wpm} WPM with ${result.accuracy}% accuracy on YTC.`
     : "";
 
   const copySummary = async () => {

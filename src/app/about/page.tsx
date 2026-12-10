@@ -9,10 +9,10 @@ const principles = [
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-5 py-16 sm:px-8">
-      <div className="eyebrow"><span className="status-dot" /> About Keystroke</div>
+      <div className="eyebrow"><span className="status-dot" /> About YTC</div>
       <h1 className="page-title mt-4">Practice should feel <span className="accent-text">good.</span></h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-        Keystroke is a simple, focused space to measure your typing speed and build a more confident daily habit. No account, distractions, or pressure — just you and the next sentence.
+        YTC is a simple, focused space to measure your typing speed and build a more confident daily habit. No account, distractions, or pressure — just you and the next sentence.
       </p>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {principles.map(({ icon: Icon, title, text }) => (

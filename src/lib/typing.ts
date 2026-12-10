@@ -28,7 +28,7 @@ export const PRACTICE_TEXTS = {
   Beginner:
     "The sun is warm. I can see a bird in the tree. It sings a soft song. We take our time and enjoy the day.",
   Intermediate:
-    "Good typing is built one careful keystroke at a time. Stay relaxed, look ahead, and let your hands find a steady rhythm.",
+    "Good typing is built one careful YTC at a time. Stay relaxed, look ahead, and let your hands find a steady rhythm.",
   Advanced:
     "Precision is a quiet advantage: consistent technique reduces friction, preserves focus, and makes difficult work feel manageable.",
   Programming:

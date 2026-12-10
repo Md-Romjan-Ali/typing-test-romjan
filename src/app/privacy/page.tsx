@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Privacy policy",
-  description: "How Keystroke handles your typing test data and preferences.",
+  description: "How YTC handles your typing test data and preferences.",
 };
 
 export default function PrivacyPage() {
@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <div className="prose-copy mt-9 space-y-7">
         <section>
           <h2>Information stored in your browser</h2>
-          <p>Keystroke stores your typing test history, theme choice, and sound preference in your browser&apos;s local storage. This information is used only to show your personal best and remember your settings. It is not sent to a server.</p>
+          <p>YTC stores your typing test history, theme choice, and sound preference in your browser&apos;s local storage. This information is used only to show your personal best and remember your settings. It is not sent to a server.</p>
         </section>
         <section>
           <h2>Typing content</h2>
@@ -26,9 +26,9 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Your choices</h2>
-          <p>You can clear Keystroke&apos;s saved data at any time by clearing this site&apos;s local storage through your browser settings.</p>
+          <p>You can clear YTC&apos;s saved data at any time by clearing this site&apos;s local storage through your browser settings.</p>
         </section>
-        <p>Questions? Visit <Link href="/about">About Keystroke</Link>.</p>
+        <p>Questions? Visit <Link href="/about">About YTC</Link>.</p>
       </div>
     </article>
   );

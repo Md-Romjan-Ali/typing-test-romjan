@@ -1,4 +1,4 @@
-# Keystroke
+# YTC
 
 A focused, responsive online typing test built with Next.js, TypeScript, Tailwind CSS, DaisyUI, React Icons, and Framer Motion.
 
@@ -8,7 +8,6 @@ A focused, responsive online typing test built with Next.js, TypeScript, Tailwin
 npm install
 npm run dev
 ```
-
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Available commands

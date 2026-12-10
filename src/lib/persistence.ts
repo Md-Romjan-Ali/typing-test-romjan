@@ -1,9 +1,10 @@
 import type { TestResult } from "@/lib/typing";
 
-const HISTORY_KEY = "keystroke-history";
-const THEME_KEY = "keystroke-theme";
-const SOUND_KEY = "keystroke-sound";
-const STORAGE_EVENT = "keystroke-storage";
+const HISTORY_KEY = "YTC-history";
+const THEME_KEY = "YTC-theme";
+const SOUND_KEY = "YTC-sound";
+const FONT_SIZE_KEY = "YTC-font-size";
+const STORAGE_EVENT = "YTC-storage";
 
 export function subscribeToStorage(callback: () => void): () => void {
   window.addEventListener("storage", callback);
@@ -84,8 +85,9 @@ export function saveResult(result: TestResult): void {
   }
 }
 
-export function getPreference(key: "theme" | "sound"): string | null {
-  const storageKey = key === "theme" ? THEME_KEY : SOUND_KEY;
+export function getPreference(key: "theme" | "sound" | "fontSize"): string | null {
+  const storageKey =
+    key === "theme" ? THEME_KEY : key === "sound" ? SOUND_KEY : FONT_SIZE_KEY;
   try {
     return window.localStorage.getItem(storageKey);
   } catch (error) {
@@ -94,8 +96,9 @@ export function getPreference(key: "theme" | "sound"): string | null {
   }
 }
 
-export function savePreference(key: "theme" | "sound", value: string): void {
-  const storageKey = key === "theme" ? THEME_KEY : SOUND_KEY;
+export function savePreference(key: "theme" | "sound" | "fontSize", value: string): void {
+  const storageKey =
+    key === "theme" ? THEME_KEY : key === "sound" ? SOUND_KEY : FONT_SIZE_KEY;
   try {
     window.localStorage.setItem(storageKey, value);
     notifyStorageChange();

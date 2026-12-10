@@ -9,6 +9,7 @@ import {
   FiCommand,
   FiRefreshCw,
   FiTarget,
+  FiType,
   FiVolume2,
   FiVolumeX,
   FiZap,
@@ -36,6 +37,7 @@ type TypingTestProps = {
 };
 
 const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const TYPING_FONT_SIZES = [16, 18, 20, 24] as const;
 const FIXED_START_PROMPT = Array.from(
   { length: 250 },
   (_, index) => WORD_BANK[index % WORD_BANK.length],
@@ -43,6 +45,11 @@ const FIXED_START_PROMPT = Array.from(
 
 function makeInitialPrompt(category?: PracticeCategory): string {
   return category ? PRACTICE_TEXTS[category] : FIXED_START_PROMPT;
+}
+
+function getTypingFontSize(): number {
+  const preference = Number(getPreference("fontSize"));
+  return TYPING_FONT_SIZES.find((size) => size === preference) ?? 18;
 }
 
 export default function TypingTest({ practiceCategory }: TypingTestProps) {
@@ -63,6 +70,11 @@ export default function TypingTest({ practiceCategory }: TypingTestProps) {
       () => (getPreference("sound") === "on" ? "on" : "off"),
       () => "off",
     ) === "on";
+  const typingFontSize = useSyncExternalStore(
+    subscribeToStorage,
+    getTypingFontSize,
+    () => 18,
+  );
   const bestWpm = useSyncExternalStore(subscribeToStorage, getBestWpm, () => 0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const startAtRef = useRef<number | null>(null);
@@ -250,12 +262,13 @@ export default function TypingTest({ practiceCategory }: TypingTestProps) {
         transition={{ duration: 0.35 }}
       >
         <div className="mb-9 text-center">
-          <div className="eyebrow"><span className="status-dot" /> A calmer way to get faster</div>
+          <div className="eyebrow"><span className="status-dot" /> Developed By --Md. Romjan Ali</div>
           <h1 className="page-title mt-4">
-            Find your <span className="accent-text">flow state.</span>
+            <span className="accent-text">Youth Trining </span>
+            Center
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">
-            A focused typing test to help you build speed, accuracy, and confidence — one keystroke at a time.
+            A focused typing test to help you build speed, accuracy, and confidence — one YTC at a time.
           </p>
         </div>
 
@@ -315,6 +328,20 @@ export default function TypingTest({ practiceCategory }: TypingTestProps) {
                   </select>
                 </label>
               )}
+              <label className="select-label">
+                <FiType aria-hidden="true" />
+                <span className="sr-only">Typing text size</span>
+                <select
+                  className="select-control"
+                  value={typingFontSize}
+                  onChange={(event) => savePreference("fontSize", event.target.value)}
+                  aria-label="Typing text size"
+                >
+                  {TYPING_FONT_SIZES.map((size) => (
+                    <option key={size} value={size}>{size}px</option>
+                  ))}
+                </select>
+              </label>
               <button
                 type="button"
                 onClick={toggleSound}
@@ -370,7 +397,7 @@ export default function TypingTest({ practiceCategory }: TypingTestProps) {
               className={`typing-area ${started ? "typing-area-active" : ""}`}
               onClick={() => inputRef.current?.focus()}
             >
-              <div className="prompt-text" aria-hidden="true">
+              <div className="prompt-text" style={{ fontSize: `${typingFontSize}px` }} aria-hidden="true">
                 {Array.from(prompt).map((character, index) => {
                   const status =
                     index < typed.length
@@ -406,7 +433,7 @@ export default function TypingTest({ practiceCategory }: TypingTestProps) {
               )}
             </div>
             <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted">
-              <span>{mode === "time" ? "The clock starts with your first keystroke." : `${typed.length} / ${prompt.length} characters`}</span>
+              <span>{mode === "time" ? "The clock starts with your first YTC." : `${typed.length} / ${prompt.length} characters`}</span>
               <span>Tab + Enter to restart</span>
             </div>
             <div className="progress-track mt-4" aria-label="Test progress" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}>

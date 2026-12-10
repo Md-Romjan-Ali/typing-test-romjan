@@ -54,9 +54,9 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen flex-col">
         <header className="site-header">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-5 px-5 py-5 sm:px-8">
-            <Link href="/" className="brand-link" aria-label="Keystroke home">
+            <Link href="/" className="brand-link" aria-label="YTC home">
               <span className="brand-mark"><FiCommand aria-hidden="true" /></span>
-              <span>keystroke<span className="text-cyan-400">.</span></span>
+              <span>YTC<span className="text-cyan-400">.</span></span>
             </Link>
             <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
               {links.map((link) => {
@@ -81,7 +81,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
         <footer className="site-footer">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm sm:flex-row sm:px-8">
-            <p>Keystroke. Find your rhythm.</p>
+            <p>YTC. Find your rhythm.</p>
             <Link className="footer-link" href="/privacy">Privacy</Link>
           </div>
         </footer>

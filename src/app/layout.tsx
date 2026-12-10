@@ -5,12 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Keystroke — Typing Speed Test",
-    template: "%s | Keystroke",
+    default: "YTC — Typing Speed Test",
+    template: "%s | YTC",
   },
   description:
     "A focused online typing test to measure your WPM, improve accuracy, and find your flow.",
-  applicationName: "Keystroke",
+  applicationName: "YTC",
   keywords: ["typing test", "typing speed", "WPM", "typing practice"],
 };
 
